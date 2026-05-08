@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orzu Food - Eng Tez Yetkazib Berish</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        :root {
+            --green: #2d6a1f;
+            --green-light: #4a9e32;
+            --green-pale: #e8f5e0;
+            --text: #1a1a1a;
+            --muted: #555;
+            --white: #fff;
+            --bg: #f9f8f4;
+            --radius: 14px;
+            --shadow: 0 4px 24px rgba(0,0,0,0.09);
+        }
+        body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); }
+        
+        /* NAV */
+        nav {
+            background: var(--white);
+            padding: 14px 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 10px rgba(0,0,0,0.06);
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--green); font-weight: 900; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 500; transition: color .2s; }
+        .nav-links a:hover { color: var(--green); }
+        .btn-nav {
+            background: var(--green); color: var(--white); border: none;
+            padding: 10px 22px; border-radius: 30px; font-size: 14px;
+            font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif;
+        }
+        
+        /* HERO */
+        .hero {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 40px; padding: 70px 48px;
+            align-items: center; max-width: 1200px; margin: 0 auto;
+        }
+        .hero-badge {
+            background: var(--green-pale); color: var(--green);
+            font-size: 13px; font-weight: 600;
+            padding: 6px 16px; border-radius: 30px;
+            display: inline-block; margin-bottom: 18px;
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 54px; line-height: 1.15; font-weight: 900; margin-bottom: 18px; }
+        .hero h1 span { color: var(--green-light); }
+        .hero p { color: var(--muted); font-size: 16px; line-height: 1.7; margin-bottom: 28px; max-width: 420px; }
+        .btn-primary {
+            background: var(--green); color: var(--white); border: none;
+            padding: 14px 32px; border-radius: 30px; font-size: 16px;
+            font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif;
+            transition: background .2s; margin-right: 14px;
+        }
+        .btn-primary:hover { background: #245618; }
+        .btn-outline {
+            background: transparent; border: 2px solid var(--green);
+            color: var(--green); padding: 13px 28px; border-radius: 30px;
+            font-size: 16px; font-weight: 600; cursor: pointer;
+            font-family: 'DM Sans', sans-serif; transition: all .2s;
+        }
+        .btn-outline:hover { background: var(--green-pale); }
+        .hero-stats { display: flex; gap: 32px; margin-top: 36px; }
+        .stat .num { font-size: 26px; font-weight: 700; color: var(--green); }
+        .stat .label { font-size: 13px; color: var(--muted); }
+        
+        /* HERO IMAGES */
+        .hero-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .food-card {
+            background: var(--white); border-radius: var(--radius);
+            overflow: hidden; box-shadow: var(--shadow); transition: transform .25s;
+        }
+        .food-card:hover { transform: translateY(-4px); }
+        .food-card img { width: 100%; height: 120px; object-fit: cover; }
+        .food-card-body { padding: 10px 14px 12px; }
+        .food-card-body h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+        .food-card-body p { font-size: 13px; color: var(--green); font-weight: 600; }
+        .food-card:first-child { grid-column: span 2; }
+        .food-card:first-child img { height: 160px; }
+        
+        /* POPULAR */
+        section.popular { padding: 60px 48px; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 900; margin-bottom: 10px; }
+        .section-title p { color: var(--muted); font-size: 16px; }
+        .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .menu-item {
+            background: var(--white); border-radius: var(--radius);
+            overflow: hidden; box-shadow: var(--shadow);
+            transition: transform .25s; cursor: pointer;
+        }
+        .menu-item:hover { transform: translateY(-5px); }
+        .menu-item img { width: 100%; height: 180px; object-fit: cover; }
+        .menu-item-body { padding: 14px 16px; }
+        .menu-item-body h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+        .menu-item-body .row { display: flex; justify-content: space-between; align-items: center; }
+        .menu-item-body .price { color: var(--green); font-weight: 700; font-size: 16px; }
+        .tag { background: var(--green-pale); color: var(--green); font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 600; }
+        
+        /* WHY */
+        .why { background: linear-gradient(135deg, #1e4d13, #2d6a1f); padding: 70px 48px; color: var(--white); }
+        .why-inner { max-width: 1200px; margin: 0 auto; }
+        .why h2 { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 900; text-align: center; margin-bottom: 44px; }
+        .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        .why-card {
+            background: rgba(255,255,255,0.1); border-radius: var(--radius);
+            padding: 28px; text-align: center; border: 1px solid rgba(255,255,255,0.15);
+        }
+        .why-icon {
+            width: 54px; height: 54px; background: rgba(255,255,255,0.15);
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; margin: 0 auto 16px; font-size: 24px;
+        }
+        .why-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+        .why-card p { font-size: 14px; opacity: .8; line-height: 1.65; }
+        
+        /* TESTIMONIALS */
+        .testimonials { padding: 70px 48px; max-width: 1200px; margin: 0 auto; }
+        .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+        .testi-card { background: var(--white); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+        .testi-stars { color: #f5a623; font-size: 18px; margin-bottom: 12px; }
+        .testi-card p { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
+        .testi-author { display: flex; align-items: center; gap: 10px; }
+        .avatar {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: var(--green-pale); color: var(--green);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 700;
+        }
+        .testi-author h4 { font-size: 14px; font-weight: 600; }
+        
+        /* NEWSLETTER */
+        .newsletter { background: var(--green-pale); padding: 70px 48px; text-align: center; }
+        .newsletter h2 { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; margin-bottom: 12px; }
+        .newsletter p { color: var(--muted); font-size: 16px; margin-bottom: 28px; }
+        .sub-form { display: flex; gap: 10px; justify-content: center; max-width: 480px; margin: 0 auto; }
+        .sub-form input {
+            flex: 1; padding: 13px 20px; border-radius: 30px;
+            border: 1.5px solid #cde3b8; font-size: 15px; outline: none;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .sub-form input:focus { border-color: var(--green); }
+        
+        /* FOOTER */
+        footer { background: #1a1a1a; color: #aaa; padding: 40px 48px; }
+        .footer-top {
+            display: flex; justify-content: space-between;
+            align-items: flex-start; margin-bottom: 28px;
+            flex-wrap: wrap; gap: 20px;
+        }
+        footer h3 { color: var(--white); font-size: 16px; margin-bottom: 12px; font-family: 'Playfair Display', serif; }
+        footer ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+        footer a { color: #aaa; text-decoration: none; font-size: 14px; transition: color .2s; }
+        footer a:hover { color: var(--white); }
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--white); }
+        .footer-bottom { border-top: 1px solid #333; padding-top: 16px; text-align: center; font-size: 14px; }
+        
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .hero > * { animation: fadeUp .6s ease both; }
+        .hero > *:last-child { animation-delay: .15s; }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav { padding: 14px 20px; }
+            .nav-links { display: none; }
+            .hero { grid-template-columns: 1fr; padding: 40px 20px; }
+            .hero h1 { font-size: 36px; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .why-grid { grid-template-columns: 1fr; }
+            .testi-grid { grid-template-columns: 1fr; }
+            section.popular, .testimonials { padding: 40px 20px; }
+            .why, .newsletter { padding: 50px 20px; }
+            footer { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- NAVIGATSIYA -->
+    <nav>
+        <div class="logo">🍃 OrZu Food</div>
+        <ul class="nav-links">
+            <li><a href="#">Bosh sahifa</a></li>
+            <li><a href="#">Menyu</a></li>
+            <li><a href="#">Haqida</a></li>
+            <li><a href="#">Aloqa</a></li>
+        </ul>
+        <button class="btn-nav">Buyurtma berish</button>
+    </nav>
+    
+    <!-- HERO -->
+    <div style="max-width:1200px;margin:0 auto">
+        <div class="hero">
+            <div>
+                <span class="hero-badge">🚀 Shaharingizda eng tez yetkazib berish</span>
+                <h1>Eng Mazali <span>Taomlar</span> Eshigingizgacha</h1>
+                <p>Sevimli restoranlaringizdan issiq va yangi taomlarni 30 daqiqada uyingizga yetkazamiz. Har kuni 7:00–23:00 gacha xizmatdamiz.</p>
+                <button class="btn-primary">Hozir Buyurtma Ber</button>
+                <button class="btn-outline">▶ Qanday Ishlaydi?</button>
+                <div class="hero-stats">
+                    <div class="stat"><div class="num">500+</div><div class="label">Restoran</div></div>
+                    <div class="stat"><div class="num">30 min</div><div class="label">O'rtacha yetkazish</div></div>
+                    <div class="stat"><div class="num">4.9 ★</div><div class="label">Mijoz bahosi</div></div>
+                </div>
+            </div>
+            <div class="hero-imgs">
+                <div class="food-card">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=200&fit=crop" alt="Burger">
+                    <div class="food-card-body"><h4>Klassik Burger</h4><p>32,000 so'm</p></div>
+                </div>
+                <div class="food-card">
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=300&h=160&fit=crop" alt="Pizza">
+                    <div class="food-card-body"><h4>Italyan Pizza</h4><p>45,000 so'm</p></div>
+                </div>
+                <div class="food-card">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&h=160&fit=crop" alt="Salat">
+                    <div class="food-card-body"><h4>Yangi Salat</h4><p>18,000 so'm</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MASHHUR TAOMLAR -->
+    <section class="popular">
+        <div class="section-title">
+            <h2>Eng Mashhur Taomlar</h2>
+            <p>Minglab mijozlar tomonidan sevib iste'mol qilinayotgan taomlar</p>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=200&fit=crop" alt="Gyros">
+                <div class="menu-item-body">
+                    <div class="row" style="margin-bottom:6px"><h3>Gyros Sandwich</h3><span class="tag">Bestseller</span></div>
+                    <div class="row"><span style="color:var(--muted);font-size:13px">Tez ovqat</span><span class="price">28,000 so'm</span></div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1563379091339-03246963d71e?w=400&h=200&fit=crop" alt="Enchiladas">
+                <div class="menu-item-body">
+                    <div class="row" style="margin-bottom:6px"><h3>Enchiladas</h3><span class="tag">Yangi</span></div>
+                    <div class="row"><span style="color:var(--muted);font-size:13px">Meksikan</span><span class="price">35,000 so'm</span></div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&h=200&fit=crop" alt="Salat">
+                <div class="menu-item-body">
+                    <div class="row" style="margin-bottom:6px"><h3>Yashil No'xat</h3><span class="tag">Vegetarian</span></div>
+                    <div class="row"><span style="color:var(--muted);font-size:13px">Sog'lom</span><span class="price">22,000 so'm</span></div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&h=200&fit=crop" alt="Pizza">
+                <div class="menu-item-body">
+                    <div class="row" style="margin-bottom:6px"><h3>Margarita Pizza</h3><span class="tag">Top</span></div>
+                    <div class="row"><span style="color:var(--muted);font-size:13px">Italyan</span><span class="price">47,000 so'm</span></div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=400&h=200&fit=crop" alt="Tovuq">
+                <div class="menu-item-body">
+                    <div class="row" style="margin-bottom:6px"><h3>Tovuq Pies</h3><span class="tag">Mashhur</span></div>
+                    <div class="row"><span style="color:var(--muted);font-size:13px">Uy taomi</span><span class="price">38,000 so'm</span></div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1546793665-c74683f339c1?w=400&h=200&fit=crop" alt="Salat">
+                <div class="menu-item-body">
+                    <div class="row" style="margin-bottom:6px"><h3>Krem Salat</h3><span class="tag">Yangi</span></div>
+                    <div class="row"><span style="color:var(--muted);font-size:13px">Yengil</span><span class="price">19,000 so'm</span></div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align:center;margin-top:36px">
+            <button class="btn-primary">Barcha Taomlarni Ko'rish</button>
+        </div>
+    </section>
+    
+    <!-- NIMA UCHUN BIZ -->
+    <div class="why">
+        <div class="why-inner">
+            <h2>Nima Uchun Bizni Tanlaymiz?</h2>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">⚡</div>
+                    <h3>Tez Yetkazib Berish</h3>
+                    <p>Buyurtmangiz o'rtacha 30 daqiqada eshigingizga yetadi. Kechikish bo'lsa — keyingi buyurtma bepul!</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🥗</div>
+                    <h3>Sifatli Taomlar</h3>
+                    <p>Faqat sertifikatlangan restoran va oshxonalar bilan hamkorlik qilamiz. Sifat bizning birinchi ustuvorligimiz.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🛡️</div>
+                    <h3>Xavfsiz To'lov</h3>
+                    <p>Naqd pul, karta yoki onlayn to'lov — siz xohlagan usulda to'lang. 100% xavfsiz himoyalangan.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MIJOZLAR FIKRLARI -->
+    <section class="testimonials">
+        <div class="section-title">
+            <h2>Mijozlarimiz Aytadi</h2>
+            <p>Minglab mamnun mijozlarimizning fikrlari</p>
+        </div>
+        <div class="testi-grid">
+            <div class="testi-card">
+                <div class="testi-stars">★★★★★</div>
+                <p>"Juda tez va issiq keldi! Burger mazasi ajoyib edi, yana buyurtma beraman."</p>
+                <div class="testi-author"><div class="avatar">AM</div><div><h4>Aziz Mirzayev</h4></div></div>
+            </div>
+            <div class="testi-card">
+                <div class="testi-stars">★★★★★</div>
+                <p>"Pizza bir necha marta buyurtma berdim, har safar yangi va mazali keldi. Tavsiya etaman!"</p>
+                <div class="testi-author"><div class="avatar">NK</div><div><h4>Nilufar Karimova</h4></div></div>
+            </div>
+            <div class="testi-card">
+                <div class="testi-stars">★★★★☆</div>
+                <p>"Yetkazib berish xizmati judayam qulay. Ilovasi ham ishlatishga oson. Juda yaxshi!"</p>
+                <div class="testi-author"><div class="avatar">SO</div><div><h4>Sardor Oxunov</h4></div></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- OBUNA BO'LISH -->
+    <div class="newsletter">
+        <h2>Yangiliklarga Obuna Bo'ling</h2>
+        <p>Maxsus chegirmalar va yangi taomlar haqida birinchi xabardor bo'ling</p>
+        <div class="sub-form">
+            <input type="email" placeholder="Email manzilingiz...">
+            <button class="btn-primary" style="white-space:nowrap">Obuna Bo'lish</button>
+        </div>
+    </div>
+    
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-top">
+            <div>
+                <div class="footer-logo">🍃 OrZu Food</div>
+                <p style="margin-top:10px;font-size:13px;max-width:200px">Shaharingizda eng tez va mazali yetkazib berish xizmati</p>
+            </div>
+            <div>
+                <h3>Havolalar</h3>
+                <ul>
+                    <li><a href="#">Bosh sahifa</a></li>
+                    <li><a href="#">Menyu</a></li>
+                    <li><a href="#">Haqimizda</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Yordam</h3>
+                <ul>
+                    <li><a href="#">Savol-javob</a></li>
+                    <li><a href="#">Yetkazib berish</a></li>
+                    <li><a href="#">Qaytarish siyosati</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Aloqa</h3>
+                <ul>
+                    <li><a href="#">+998 90 123 45 67</a></li>
+                    <li><a href="#">info@orzufood.uz</a></li>
+                    <li><a href="#">Toshkent, O'zbekiston</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2024 OrZu Food. Barcha huquqlar himoyalangan.</div>
+    </footer>
+</body>
+</html>
